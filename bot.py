@@ -57,7 +57,7 @@ async def pagamento_confirmado(update: Update, context: ContextTypes.DEFAULT_TYP
 async def preco(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("O acesso custa 500 Telegram Stars.")
 
-async def main():
+def main():
     app = Application.builder().token(BOT_TOKEN).build()
 
     app.add_handler(CommandHandler("start", start))
@@ -76,6 +76,10 @@ async def main():
         secret_token=WEBHOOK_SECRET,
         allowed_updates=Update.ALL_TYPES,
     )
+
+
+if __name__ == "__main__":
+    main()
 
 if __name__ == "__main__":
     main()
